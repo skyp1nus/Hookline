@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
   },
   // Self-contained server output for the Docker image.
   output: "standalone",
+  // Off, as before 16.3: `next dev` would create an AGENTS.md here, and an upgrade reminder can stop
+  // `next dev` and `next build` when a coding agent runs them.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
 };
 
 export default nextConfig;
